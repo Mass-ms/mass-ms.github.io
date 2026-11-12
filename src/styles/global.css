@@ -94,7 +94,7 @@ button.pill { cursor: pointer; font-size: 16px; }
 /* Date / text timeline (education, awards…) */
 .timeline {
   display: grid;
-  grid-template-columns: 11em 1fr;
+  grid-template-columns: 12.5em 1fr;
   gap: 14px 32px;
   margin-top: 24px;
   font-size: 15px;
@@ -105,6 +105,7 @@ button.pill { cursor: pointer; font-size: 16px; }
   letter-spacing: 0.1em;
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .timeline .note {
   margin-left: 0.8em;
