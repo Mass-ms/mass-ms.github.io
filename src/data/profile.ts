@@ -33,6 +33,8 @@ export type TimelineItem = {
   period: string;
   text: string;
   note?: string;
+  /** 内容がわかるページ（記事・成果など）があれば */
+  href?: string;
 };
 
 /** 経歴（学歴・職歴・プロジェクトをまとめて新しい順）。入社・修了時は先頭に1行足す */
@@ -44,8 +46,16 @@ export const history: TimelineItem[] = [
     note: "在籍中", // 修了したら period を "2025.04 — 2027.03"、note を "修了" に
   },
   { period: "2026.02", text: "ヤマハ株式会社 R&D インターン" },
-  { period: "2025.11 — 2026.03", text: "LINEヤフー株式会社 R&D パートタイム" },
-  { period: "2025.09", text: "株式会社ディー・エヌ・エー AIスペシャリスト職 インターン" },
+  {
+    period: "2025.11 — 2026.03",
+    text: "LINEヤフー株式会社 R&D パートタイム",
+    href: "https://research.lycorp.co.jp/en/publications/2813",
+  },
+  {
+    period: "2025.09",
+    text: "株式会社ディー・エヌ・エー AIスペシャリスト職 インターン",
+    href: "https://engineering.dena.com/blog/2025/11/intern-ai-25-takagi/",
+  },
   { period: "2024.05 —", text: "HMM/DNN歌声合成システム (Sinsy) 開発" },
   { period: "2021.04 — 2025.03", text: "名古屋工業大学 工学部 情報工学科", note: "卒業" },
 ];

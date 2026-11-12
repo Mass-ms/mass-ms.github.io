@@ -54,7 +54,13 @@ const blocks: { en: string; ja: string; items: TimelineItem[] }[] = [
                 <>
                   <dt>{item.period}</dt>
                   <dd>
-                    {item.text}
+                    {item.href ? (
+                      <a class="item-link" href={item.href} target="_blank" rel="noopener">
+                        {item.text}<span class="arrow" aria-hidden="true"> ↗</span>
+                      </a>
+                    ) : (
+                      item.text
+                    )}
                     {item.note && <span class="note">{item.note}</span>}
                   </dd>
                 </>
@@ -124,6 +130,20 @@ const blocks: { en: string; ja: string; items: TimelineItem[] }[] = [
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 20px;
+  }
+
+  .item-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 0.5px;
+  }
+
+  .item-link:hover {
+    text-decoration-thickness: 1.5px;
+  }
+
+  .item-link .arrow {
+    font-size: 12px;
   }
 
   @media (max-width: 767px) {
