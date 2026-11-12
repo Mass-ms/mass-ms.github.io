@@ -15,8 +15,6 @@ const latest = sortedPublications.slice(0, 3);
   <div class="page">
     <Header />
     <h1 class="sr-only">{profile.nameJa} / {profile.nameEn}</h1>
-    <p class="hero-type" aria-hidden="true">TAKAGI</p>
-    <div class="giant-type" aria-hidden="true"><span>TAKAGI</span></div>
 
     <main class="home">
       <section aria-label="自己紹介">
@@ -74,39 +72,7 @@ const latest = sortedPublications.slice(0, 3);
 
 <style>
   main.home {
-    width: var(--content-width);
-    max-width: calc(100% - 132px);
-  }
-
-  /* Giant vertical typography (desktop), as on hpcb-mass.com */
-  .giant-type {
-    position: absolute;
-    top: 150px;
-    right: 56px;
-    bottom: 0;
-    width: 279px;
-    overflow: clip;
-    pointer-events: none;
-  }
-
-  .giant-type span {
-    writing-mode: vertical-rl;
-    text-orientation: sideways;
-    font-weight: 700;
-    font-size: 256px;
-    letter-spacing: 0.13em;
-    line-height: 279px;
-    white-space: nowrap;
-  }
-
-  .hero-type {
-    display: none;
-    margin: 0 44px 24px 56px;
-    font-weight: 700;
-    font-size: 64px;
-    letter-spacing: 0.13em;
-    white-space: nowrap;
-    overflow: hidden;
+    max-width: calc(var(--content-width) + 132px);
   }
 
   .about {
@@ -173,17 +139,9 @@ const latest = sortedPublications.slice(0, 3);
   }
 
   @media (max-width: 1279px) {
-    .giant-type { display: none; }
-    .hero-type { display: block; }
-    main.home { width: auto; max-width: none; }
   }
 
   @media (max-width: 767px) {
-    .hero-type {
-      margin-inline: 24px;
-      font-size: 44px;
-    }
-
     .about {
       grid-template-columns: 1fr;
       gap: 24px;
