@@ -58,7 +58,7 @@ export const history: TimelineItem[] = [
   },
   {
     period: "2024.05 —",
-    text: "HMM/DNN歌声合成システム (Sinsy) プロジェクト業務",
+    text: "HMM/DNN歌声合成システム (Sinsy) プロジェクト参加",
     href: "https://www.sinsy.jp/",
   },
   { period: "2021.04 — 2025.03", text: "名古屋工業大学 工学部 情報工学科", note: "卒業" },
