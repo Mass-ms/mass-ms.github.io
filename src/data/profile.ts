@@ -58,15 +58,6 @@ export const experience: TimelineItem[] = [
 ];
 
 export const contact = {
-  postal: "〒466-8555",
-  addressJa:
-    "愛知県名古屋市昭和区御器所町 名古屋工業大学 4号館5階 徳田・南角・橋本研究室",
-  addressEn:
-    "The 5th floor of Building No.4, Tokuda, Nankaku and Hashimoto Laboratory, Nagoya Institute of Technology, Gokiso-Cho, Showa-Ku, Nagoya, 466-8555 Japan",
-  /** スパム対策で @ を [at] 表記。卒業後に連絡先が変わったらここを更新 */
-  email: "m.takagi.938 [at] stn.nitech.ac.jp",
-  lab: {
-    name: "Tokuda, Nankaku and Hashimoto Laboratory",
-    href: "https://www.sp.nitech.ac.jp/index.php?HOME",
-  },
+  /** スパム対策で @ を [at] 表記 */
+  email: "mass0203ms [at] gmail.com",
 };

@@ -31,7 +31,6 @@ npm run build    # dist/ に出力
 
 ## 移行チェックリスト（卒業前にやること）
 
-- [ ] 卒業後に使うメールアドレスへ `contact.email` を更新
 - [ ] 旧ページに新 URL への案内（またはリダイレクト）を設置
       `<meta http-equiv="refresh" content="0; url=https://<新URL>/">`
       （トップの index.html だけ。`demo/` 以下は大学サーバーに残して、新サイトからリンクする）

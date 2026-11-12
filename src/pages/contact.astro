@@ -15,20 +15,6 @@ import { contact } from "../data/profile";
       <dl class="contact timeline">
         <dt>E-MAIL</dt>
         <dd class="email">{contact.email}</dd>
-
-        <dt>ADDRESS</dt>
-        <dd>
-          <p>{contact.postal}</p>
-          <p>{contact.addressJa}</p>
-          <p class="en">{contact.addressEn}</p>
-        </dd>
-
-        <dt>LAB</dt>
-        <dd>
-          <a class="pill" href={contact.lab.href} target="_blank" rel="noopener">
-            {contact.lab.name} ↗
-          </a>
-        </dd>
       </dl>
     </main>
     <Footer />
@@ -47,9 +33,4 @@ import { contact } from "../data/profile";
     letter-spacing: 0.04em;
   }
 
-  .en {
-    margin-top: 6px;
-    font-size: 13px;
-    color: var(--color-text-muted);
-  }
 </style>
