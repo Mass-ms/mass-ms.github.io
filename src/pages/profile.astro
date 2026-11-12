@@ -65,25 +65,6 @@ const blocks: { en: string; ja: string; items: TimelineItem[] }[] = [
         ))
       }
 
-      <section>
-        <h2 class="sub-title">RESEARCH<small>研究内容</small></h2>
-        <ul class="tags">
-          {profile.research.map((r) => <li><span class="pill">{r}</span></li>)}
-        </ul>
-      </section>
-
-      <section>
-        <h2 class="sub-title">MEMBERSHIPS<small>所属学会</small></h2>
-        <ul class="tags">
-          {
-            profile.societies.map((s) => (
-              <li>
-                <a class="pill" href={s.href} target="_blank" rel="noopener">{s.name} ↗</a>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
     </main>
     <Footer />
   </div>
@@ -139,8 +120,7 @@ const blocks: { en: string; ja: string; items: TimelineItem[] }[] = [
     line-height: 1.9;
   }
 
-  .profile-links,
-  .tags {
+  .profile-links {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
