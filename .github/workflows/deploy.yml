@@ -1,8 +1,9 @@
 name: Deploy to GitHub Pages
 
+# 公開準備中のため手動実行のみ。公開するときは下の push トリガーのコメントを外す。
 on:
-  push:
-    branches: [main]
+  # push:
+  #   branches: [main]
   workflow_dispatch:
 
 permissions:
