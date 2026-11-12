@@ -12,8 +12,8 @@ export const profile = {
   /** public/ に置いたアイコン画像。差し替えるときはファイルを上書き */
   icon: "icon.png",
   intro:
-    "音声合成・歌声合成を研究しています。Neural Audio Codec を用いた基本周波数制御可能な歌声合成や、音声品質評価モデルの分析に取り組んでいます。",
-  research: ["音声合成", "歌声合成", "Neural Audio Codec", "音声品質評価"],
+    "音声合成・歌声合成を研究しています。現在は Flow Matching を用いた Infilling 型の歌声合成に取り組んでいます。卒業研究では、周期信号を用いて基本周波数を制御できる Neural Audio Codec を研究しました。",
+  research: ["歌声合成", "音声合成", "Flow Matching", "Neural Audio Codec"],
   societies: [
     { name: "日本音響学会 (ASJ)", href: "https://acoustics.jp/" },
     {
