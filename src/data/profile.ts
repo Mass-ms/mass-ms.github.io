@@ -22,6 +22,7 @@ export const profile = {
     },
   ],
   links: [
+    { label: "HYPERCUBE (音楽活動)", href: "https://hpcb-mass.com/about/" },
     // 例: { label: "GitHub", href: "https://github.com/Mass-ms" },
     //     { label: "Google Scholar", href: "https://scholar.google.com/citations?user=XXXX" },
     //     { label: "ORCID", href: "https://orcid.org/XXXX" },
