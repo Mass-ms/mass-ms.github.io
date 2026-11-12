@@ -70,25 +70,3 @@ export const contact = {
     href: "https://www.sp.nitech.ac.jp/index.php?HOME",
   },
 };
-
-/** トップページの NEWS 欄（新しい順に上から書く。上位5件を表示） */
-export const news: { date: string; text: string; href?: string }[] = [
-  {
-    date: "2026.09",
-    text: "Interspeech 2026 (Sydney) にて発表しました",
-    href: "publications/",
-  },
-  {
-    date: "2026.09",
-    text: "日本音響学会2026年秋季研究発表会にて発表しました",
-    href: "publications/",
-  },
-  { date: "2026.02", text: "ヤマハ株式会社 R&D インターンに参加しました" },
-  { date: "2025.11", text: "LINEヤフー株式会社 R&D にてパートタイム勤務を開始しました" },
-  {
-    date: "2025.08",
-    text: "Interspeech 2025 (Rotterdam) にて PeriodCodec を発表しました",
-    href: "demo/interspeech2025/",
-  },
-  { date: "2025.05", text: "2025年度 名古屋工業大学基金 国際学会発表支援に採択されました" },
-];

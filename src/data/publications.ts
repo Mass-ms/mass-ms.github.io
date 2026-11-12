@@ -1,7 +1,7 @@
 // 業績リスト。新しい業績は配列のどこに足しても日付順に並び替えて表示されます。
 //
 // category: "international" 国際学会 / "domestic" 国内学会 / "journal" 論文誌 / "thesis" 学位論文
-// links の href は "https://..." の外部URL か、"demo/xxx/" のようなサイト内パス（public/ 以下）
+// links の href は外部URL。デモページは大学サーバー (~takagi.masato/demo/) に置いたまま
 
 export type Category = "international" | "domestic" | "journal" | "thesis";
 
@@ -52,7 +52,7 @@ export const publications: Publication[] = [
     title: "楽譜に基づくトークン配置と周期信号注入によるInfilling型歌声合成",
     authors: "高木真人, 西原美玖, 法野行哉, 橋本佳, 南角吉彦, 徳田恵一",
     venue: "日本音響学会2026年秋季研究発表会講演論文集, pp. 1409–1412, September 8–10, 2026",
-    links: [{ label: "デモページ", href: "demo/asj2026a/" }],
+    links: [{ label: "デモページ", href: "https://www.sp.nitech.ac.jp/~takagi.masato/demo/asj2026a/" }],
   },
   {
     category: "international",
@@ -69,7 +69,7 @@ export const publications: Publication[] = [
         label: "ISCA Archive",
         href: "https://www.isca-archive.org/interspeech_2025/takagi25_interspeech.html",
       },
-      { label: "Demo", href: "demo/interspeech2025/" },
+      { label: "Demo", href: "https://www.sp.nitech.ac.jp/~takagi.masato/demo/interspeech2025/" },
     ],
   },
   {

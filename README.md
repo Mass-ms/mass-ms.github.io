@@ -1,7 +1,7 @@
 # Masato Takagi — personal site
 
 名工大の個人ページ (https://www.sp.nitech.ac.jp/~takagi.masato/) を GitHub Pages へ移すためのサイト。
-Astro 製。デザインは hpcb-mass.com と同じトークン（#F1F1F1 背景 / IBM Plex Sans JP / Bitcount Grid のナビ / ピル型フィルタ）。
+Astro 製。ページは Profile（トップ）/ Publications / Contact の3つ。デザインは hpcb-mass.com と同じトークン（#F1F1F1 背景 / IBM Plex Sans JP / Bitcount Grid のナビ / ピル型フィルタ）。
 
 ## 更新のしかた
 
@@ -9,10 +9,9 @@ Astro 製。デザインは hpcb-mass.com と同じトークン（#F1F1F1 背景
 
 | 変えたいもの | ファイル |
 | --- | --- |
-| 名前・所属・自己紹介・学歴・受賞・職歴・学会・連絡先・NEWS | `src/data/profile.ts` |
+| 名前・所属・自己紹介・学歴・受賞・職歴・連絡先 | `src/data/profile.ts` |
 | 業績（国際/国内/論文誌/学位論文） | `src/data/publications.ts` |
 | アイコン画像 | `public/icon.png`（正方形推奨） |
-| デモページ | `public/demo/<name>/` にフォルダごと置く |
 
 ```sh
 npm install
@@ -32,13 +31,8 @@ npm run build    # dist/ に出力
 
 ## 移行チェックリスト（卒業前にやること）
 
-- [ ] `public/icon.png` を研究室サーバーの `~/public_html/images/icon.png` に差し替え（今はプレースホルダー）
-- [ ] デモページを丸ごとコピー
-      `public_html/demo/interspeech2025/` → `public/demo/interspeech2025/`
-      `public_html/demo/asj2026a/` → `public/demo/asj2026a/`
-      （音声ファイル込み。1 ファイル 100MB を超えるものは GitHub に置けないので要確認）
 - [ ] 卒業後に使うメールアドレスへ `contact.email` を更新
 - [ ] 旧ページに新 URL への案内（またはリダイレクト）を設置
       `<meta http-equiv="refresh" content="0; url=https://<新URL>/">`
-      デモ論文の PDF / 投稿論文に旧デモURLを書いている場合は、旧 `demo/` にも同様のリダイレクトを置く
+      （トップの index.html だけ。`demo/` 以下は大学サーバーに残して、新サイトからリンクする）
 - [ ] （任意）`profile.links` に GitHub / Google Scholar / ORCID を追加

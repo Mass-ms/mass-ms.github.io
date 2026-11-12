@@ -3,7 +3,7 @@ import { profile } from "../data/profile";
 import { url } from "../lib";
 
 const navItems = [
-  { label: "Profile", href: "profile/" },
+  { label: "Profile", href: "" },
   { label: "Publications", href: "publications/" },
   { label: "Contact", href: "contact/" },
 ];
@@ -25,7 +25,7 @@ const current = Astro.url.pathname;
           <li>
             <a
               href={url(item.href)}
-              aria-current={current.startsWith(url(item.href)) ? "page" : undefined}
+              aria-current={(item.href ? current.startsWith(url(item.href)) : current === url()) ? "page" : undefined}
             >
               {item.label}
             </a>
