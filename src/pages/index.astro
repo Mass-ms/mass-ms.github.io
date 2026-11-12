@@ -3,13 +3,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import { awards, education, experience, profile, type TimelineItem } from "../data/profile";
+import { awards, history, profile, type TimelineItem } from "../data/profile";
 import { url } from "../lib";
 
 const blocks: { en: string; ja: string; items: TimelineItem[] }[] = [
-  { en: "EDUCATION", ja: "学歴", items: education },
+  { en: "HISTORY", ja: "経歴", items: history },
   { en: "AWARDS", ja: "受賞・採択歴", items: awards },
-  { en: "EXPERIENCE", ja: "プロジェクト・職歴", items: experience },
 ];
 ---
 

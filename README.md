@@ -9,7 +9,7 @@ Astro 製。ページは Profile（トップ）/ Publications / Contact の3つ�
 
 | 変えたいもの | ファイル |
 | --- | --- |
-| 名前・所属・自己紹介・学歴・受賞・職歴・連絡先 | `src/data/profile.ts` |
+| 名前・所属・自己紹介・経歴・受賞・連絡先 | `src/data/profile.ts` |
 | 業績（国際/国内/論文誌/学位論文） | `src/data/publications.ts` |
 | アイコン画像 | `public/icon.png`（正方形推奨） |
 

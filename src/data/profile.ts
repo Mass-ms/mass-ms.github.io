@@ -35,26 +35,25 @@ export type TimelineItem = {
   note?: string;
 };
 
-export const education: TimelineItem[] = [
+/** 経歴（学歴・職歴・プロジェクトをまとめて新しい順）。入社・修了時は先頭に1行足す */
+export const history: TimelineItem[] = [
+  // 例: { period: "2027.04 —", text: "株式会社〇〇 入社" },
   {
     period: "2025.04 —",
     text: "名古屋工業大学 大学院 工学研究科 情報工学専攻 博士前期課程",
-    note: "在籍中",
+    note: "在籍中", // 修了したら period を "2025.04 — 2027.03"、note を "修了" に
   },
-  { period: "2021.04 — 2025.03", text: "名古屋工業大学 工学部 情報工学科" },
+  { period: "2026.02", text: "ヤマハ株式会社 R&D インターン" },
+  { period: "2025.11 — 2026.03", text: "LINEヤフー株式会社 R&D パートタイム" },
+  { period: "2025.09", text: "株式会社ディー・エヌ・エー AIスペシャリスト職 インターン" },
+  { period: "2024.05 —", text: "HMM/DNN歌声合成システム (Sinsy) 開発" },
+  { period: "2021.04 — 2025.03", text: "名古屋工業大学 工学部 情報工学科", note: "卒業" },
 ];
 
 export const awards: TimelineItem[] = [
   { period: "2025.05.27", text: "2025年度 名古屋工業大学基金 国際学会発表支援 採択" },
   { period: "2025.03.26", text: "電子情報通信学会東海支部 学業成績優秀賞 受賞" },
   { period: "2025.03.26", text: "名古屋工業会賞 受賞" },
-];
-
-export const experience: TimelineItem[] = [
-  { period: "2026.02", text: "ヤマハ株式会社 R&D インターン" },
-  { period: "2025.11 — 2026.03", text: "LINEヤフー株式会社 R&D パートタイム" },
-  { period: "2025.09", text: "株式会社ディー・エヌ・エー AIスペシャリスト職 インターン" },
-  { period: "2024.05 —", text: "HMM/DNN歌声合成システム (Sinsy) 開発" },
 ];
 
 export const contact = {
