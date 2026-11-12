@@ -45,6 +45,11 @@ export const history: TimelineItem[] = [
     text: "名古屋工業大学 大学院 工学研究科 情報工学専攻 博士前期課程",
     note: "在籍中", // 修了したら period を "2025.04 — 2027.03"、note を "修了" に
   },
+  {
+    period: "2026.06 —",
+    text: "VOICEVOX 研究開発チーム",
+    href: "https://voicevox.hiroshiba.jp/",
+  },
   { period: "2026.02", text: "ヤマハ株式会社 R&D インターン" },
   {
     period: "2025.11 — 2026.03",
