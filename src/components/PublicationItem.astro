@@ -1,0 +1,128 @@
+---
+import { categoryLabels, selfNames, type Publication } from "../data/publications";
+import { highlightAuthors, isExternal, url, year } from "../lib";
+
+interface Props {
+  pub: Publication;
+}
+
+const { pub } = Astro.props;
+---
+
+<li class="pub" data-category={pub.category} data-date={pub.date}>
+  <div class="pub-side">
+    <span class="pub-year">{year(pub.date)}</span>
+    <span class="pub-cat">{categoryLabels[pub.category].en}</span>
+  </div>
+  <div class="pub-body">
+    <h3 class="pub-title">{pub.title}</h3>
+    <p class="pub-authors" set:html={highlightAuthors(pub.authors, selfNames)} />
+    <p class="pub-venue">
+      {pub.venue}
+      {pub.note && <span class="pub-note">({pub.note})</span>}
+    </p>
+    {
+      pub.links && pub.links.length > 0 && (
+        <ul class="pub-links">
+          {pub.links.map((link) => (
+            <li>
+              <a
+                class="pill"
+                href={url(link.href)}
+                target={isExternal(link.href) ? "_blank" : undefined}
+                rel={isExternal(link.href) ? "noopener" : undefined}
+              >
+                {link.label}
+                {isExternal(link.href) ? " ↗" : " →"}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</li>
+
+<style>
+  .pub {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 0.5px solid #b5b5b5;
+  }
+
+  .pub-side {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pub-year {
+    font-weight: 200;
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .pub-cat {
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    color: var(--color-text-sub);
+  }
+
+  .pub-title {
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.55;
+    letter-spacing: 0.04em;
+  }
+
+  .pub-authors {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .pub-authors :global(strong) {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pub-venue {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  .pub-note {
+    margin-left: 0.4em;
+  }
+
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  @media (max-width: 767px) {
+    .pub {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 22px 0;
+    }
+
+    .pub-side {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .pub-year {
+      font-size: 22px;
+    }
+  }
+</style>

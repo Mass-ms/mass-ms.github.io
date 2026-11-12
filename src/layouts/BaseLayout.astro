@@ -1,0 +1,38 @@
+---
+import "../styles/global.css";
+import { profile } from "../data/profile";
+import { url } from "../lib";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const SITE_NAME = `${profile.nameEn} | ${profile.nameJa}`;
+const { title, description = `${profile.nameJa} (${profile.nameEn}) の個人ページ。${profile.intro}` } = Astro.props;
+const pageTitle = title ? `${title} | ${profile.nameEn}` : SITE_NAME;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(url(profile.icon), Astro.site);
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url(profile.icon)} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

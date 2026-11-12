@@ -1,0 +1,199 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import PublicationItem from "../components/PublicationItem.astro";
+import { news, profile } from "../data/profile";
+import { sortedPublications } from "../data/publications";
+import { isExternal, url } from "../lib";
+
+const latest = sortedPublications.slice(0, 3);
+---
+
+<BaseLayout>
+  <div class="page">
+    <Header />
+    <h1 class="sr-only">{profile.nameJa} / {profile.nameEn}</h1>
+    <p class="hero-type" aria-hidden="true">TAKAGI</p>
+    <div class="giant-type" aria-hidden="true"><span>TAKAGI</span></div>
+
+    <main class="home">
+      <section aria-label="自己紹介">
+        <SectionHeading label="自己紹介" title="ABOUT" viewAllHref="profile/" />
+        <div class="about">
+          <img class="about-icon" src={url(profile.icon)} alt={profile.nameJa} width="220" height="220" />
+          <div class="about-body">
+            <p class="about-name">{profile.nameJa}</p>
+            <p class="about-name-en">{profile.nameEn}</p>
+            <p class="about-aff">{profile.affiliation}</p>
+            <p class="about-intro">{profile.intro}</p>
+            <ul class="about-tags">
+              {profile.research.map((r) => <li><span class="pill">{r}</span></li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="お知らせ">
+        <SectionHeading label="お知らせ" title="NEWS" />
+        <dl class="news timeline">
+          {
+            news.slice(0, 5).map((item) => (
+              <>
+                <dt>{item.date}</dt>
+                <dd>
+                  {item.href ? (
+                    <a
+                      href={url(item.href)}
+                      target={isExternal(item.href) ? "_blank" : undefined}
+                      rel={isExternal(item.href) ? "noopener" : undefined}
+                    >
+                      {item.text}
+                    </a>
+                  ) : (
+                    item.text
+                  )}
+                </dd>
+              </>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section aria-label="最新の業績">
+        <SectionHeading label="最新の業績" title="PUBLICATIONS" viewAllHref="publications/" />
+        <ul class="pub-list">
+          {latest.map((pub) => <PublicationItem pub={pub} />)}
+        </ul>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>
+
+<style>
+  main.home {
+    width: var(--content-width);
+    max-width: calc(100% - 132px);
+  }
+
+  /* Giant vertical typography (desktop), as on hpcb-mass.com */
+  .giant-type {
+    position: absolute;
+    top: 150px;
+    right: 56px;
+    bottom: 0;
+    width: 279px;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .giant-type span {
+    writing-mode: vertical-rl;
+    text-orientation: sideways;
+    font-weight: 700;
+    font-size: 256px;
+    letter-spacing: 0.13em;
+    line-height: 279px;
+    white-space: nowrap;
+  }
+
+  .hero-type {
+    display: none;
+    margin: 0 44px 24px 56px;
+    font-weight: 700;
+    font-size: 64px;
+    letter-spacing: 0.13em;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 43px;
+    margin-top: 28px;
+  }
+
+  .about-icon {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    background: #d9d9d9;
+  }
+
+  .about-name {
+    font-weight: 700;
+    font-size: 36px;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+  }
+
+  .about-name-en {
+    font-weight: 200;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+  }
+
+  .about-aff {
+    margin-top: 14px;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  .about-intro {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .news {
+    font-size: 14px;
+  }
+
+  .news a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pub-list {
+    margin-top: 4px;
+  }
+
+  @media (max-width: 1279px) {
+    .giant-type { display: none; }
+    .hero-type { display: block; }
+    main.home { width: auto; max-width: none; }
+  }
+
+  @media (max-width: 767px) {
+    .hero-type {
+      margin-inline: 24px;
+      font-size: 44px;
+    }
+
+    .about {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .about-icon {
+      width: 160px;
+      height: 160px;
+    }
+
+    .about-name { font-size: 30px; }
+  }
+</style>

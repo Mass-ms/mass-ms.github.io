@@ -1,0 +1,160 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { awards, education, experience, profile, type TimelineItem } from "../data/profile";
+import { url } from "../lib";
+
+const blocks: { en: string; ja: string; items: TimelineItem[] }[] = [
+  { en: "EDUCATION", ja: "学歴", items: education },
+  { en: "AWARDS", ja: "受賞・採択歴", items: awards },
+  { en: "EXPERIENCE", ja: "プロジェクト・職歴", items: experience },
+];
+---
+
+<BaseLayout title="Profile">
+  <div class="page">
+    <Header />
+    <main class="narrow">
+      <SectionHeading label="プロフィール" title="PROFILE" />
+
+      <section class="profile">
+        <img class="profile-icon" src={url(profile.icon)} alt={profile.nameJa} width="300" height="300" />
+        <div>
+          <h2 class="profile-name">{profile.nameJa}</h2>
+          <p class="profile-name-en">{profile.nameEn}</p>
+          <p class="profile-aff">{profile.affiliation}</p>
+          <p class="profile-aff-en">{profile.affiliationEn}</p>
+          <p class="profile-text">{profile.intro}</p>
+          {
+            profile.links.length > 0 && (
+              <ul class="profile-links">
+                {profile.links.map((link) => (
+                  <li>
+                    <a class="pill" href={link.href} target="_blank" rel="noopener">
+                      {link.label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+      </section>
+
+      {
+        blocks.map((block) => (
+          <section>
+            <h2 class="sub-title">
+              {block.en}
+              <small>{block.ja}</small>
+            </h2>
+            <dl class="timeline">
+              {block.items.map((item) => (
+                <>
+                  <dt>{item.period}</dt>
+                  <dd>
+                    {item.text}
+                    {item.note && <span class="note">{item.note}</span>}
+                  </dd>
+                </>
+              ))}
+            </dl>
+          </section>
+        ))
+      }
+
+      <section>
+        <h2 class="sub-title">RESEARCH<small>研究内容</small></h2>
+        <ul class="tags">
+          {profile.research.map((r) => <li><span class="pill">{r}</span></li>)}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="sub-title">MEMBERSHIPS<small>所属学会</small></h2>
+        <ul class="tags">
+          {
+            profile.societies.map((s) => (
+              <li>
+                <a class="pill" href={s.href} target="_blank" rel="noopener">{s.name} ↗</a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>
+
+<style>
+  .profile {
+    display: grid;
+    grid-template-columns: minmax(200px, 260px) 1fr;
+    gap: 47px;
+    align-items: center;
+    margin-top: 43px;
+  }
+
+  .profile-icon {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    background: #d9d9d9;
+  }
+
+  .profile-name {
+    font-weight: 700;
+    font-size: 36px;
+    letter-spacing: 0.08em;
+  }
+
+  .profile-name-en {
+    font-weight: 200;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+  }
+
+  .profile-aff {
+    margin-top: 16px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .profile-aff-en {
+    font-weight: 300;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  .profile-text {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .profile-links,
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 767px) {
+    .profile {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .profile-icon {
+      max-width: 200px;
+    }
+  }
+</style>

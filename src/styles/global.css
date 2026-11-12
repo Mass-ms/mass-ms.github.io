@@ -1,0 +1,139 @@
+/* Design language borrowed from hpcb-mass.com (HYPERCUBE HP) */
+@import "@fontsource/ibm-plex-sans-jp/200.css";
+@import "@fontsource/ibm-plex-sans-jp/300.css";
+@import "@fontsource/ibm-plex-sans-jp/400.css";
+@import "@fontsource/ibm-plex-sans-jp/500.css";
+@import "@fontsource/ibm-plex-sans-jp/700.css";
+@import "@fontsource-variable/bitcount-grid-single/full.css";
+
+:root {
+  --color-bg: #f1f1f1;
+  --color-text: #000000;
+  --color-text-muted: #656565;
+  --color-text-sub: #828282;
+
+  --font-sans: "IBM Plex Sans JP", sans-serif;
+  --font-pixel: "Bitcount Grid Single Variable", monospace;
+
+  --radius-card: 15px;
+  --shadow-card: 6px 13px 12.2px 0 rgba(0, 0, 0, 0.25);
+
+  --content-width: 752px;
+  --page-max-width: 1280px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Page frame shared by every page */
+.page {
+  position: relative;
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  min-height: 100vh;
+  overflow: clip;
+}
+
+main {
+  margin-inline: 66px;
+  padding-top: 12px;
+  padding-bottom: 120px;
+}
+
+main.narrow { max-width: calc(var(--content-width) + 132px); }
+
+section + section { margin-top: 64px; }
+
+/* Outline pill — links, tags, filters */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 13px;
+  border: 0.5px solid var(--color-text);
+  border-radius: 22px;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+a.pill:hover, button.pill:hover, .pill.active {
+  background: var(--color-text);
+  color: #ffffff;
+}
+button.pill { cursor: pointer; font-size: 16px; }
+
+/* Date / text timeline (education, awards…) */
+.timeline {
+  display: grid;
+  grid-template-columns: 11em 1fr;
+  gap: 14px 32px;
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.timeline dt {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.timeline .note {
+  margin-left: 0.8em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  color: var(--color-text-sub);
+}
+
+.sub-title {
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.13em;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-text);
+}
+.sub-title small {
+  margin-left: 12px;
+  font-weight: 300;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+@media (max-width: 1279px) {
+  main { margin-inline: 56px 44px; }
+}
+
+@media (max-width: 767px) {
+  main { margin-inline: 24px; }
+  .timeline { grid-template-columns: 1fr; gap: 0; }
+  .timeline dd + dt { margin-top: 12px; }
+}

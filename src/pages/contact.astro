@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { contact } from "../data/profile";
+---
+
+<BaseLayout title="Contact">
+  <div class="page">
+    <Header />
+    <main class="narrow">
+      <SectionHeading label="連絡先" title="CONTACT" />
+
+      <dl class="contact timeline">
+        <dt>E-MAIL</dt>
+        <dd class="email">{contact.email}</dd>
+
+        <dt>ADDRESS</dt>
+        <dd>
+          <p>{contact.postal}</p>
+          <p>{contact.addressJa}</p>
+          <p class="en">{contact.addressEn}</p>
+        </dd>
+
+        <dt>LAB</dt>
+        <dd>
+          <a class="pill" href={contact.lab.href} target="_blank" rel="noopener">
+            {contact.lab.name} ↗
+          </a>
+        </dd>
+      </dl>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>
+
+<style>
+  .contact {
+    margin-top: 43px;
+    gap: 28px 48px;
+  }
+
+  .email {
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .en {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+</style>

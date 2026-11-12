@@ -1,0 +1,153 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import PublicationItem from "../components/PublicationItem.astro";
+import { categoryLabels, sortedPublications, type Category } from "../data/publications";
+
+// Filter pills: ALL, then each category that has entries (in label order)
+const pills = [
+  { key: "all", label: `ALL ${sortedPublications.length}` },
+  ...(Object.keys(categoryLabels) as Category[])
+    .map((key) => ({ key, n: sortedPublications.filter((p) => p.category === key).length }))
+    .filter(({ n }) => n > 0)
+    .map(({ key, n }) => ({ key, label: `${categoryLabels[key].en} ${n}`, title: categoryLabels[key].ja })),
+];
+---
+
+<BaseLayout title="Publications">
+  <div class="page">
+    <Header />
+    <main class="narrow">
+      <SectionHeading label="研究業績" title="PUBLICATIONS" />
+
+      <div class="filter-row">
+        <span class="control-label">FILTER /</span>
+        <ul class="filter-pills">
+          {
+            pills.map((pill, i) => (
+              <li>
+                <button
+                  class:list={["pill", { active: i === 0 }]}
+                  data-filter={pill.key}
+                  title={"title" in pill ? pill.title : undefined}
+                >
+                  {pill.label}
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="sort-row">
+        <button class="sort-toggle" data-direction="desc">
+          <span class="control-label">SORT /&nbsp;</span><span class="sort-label">NEW</span><span
+            class="control-label sort-tail">&nbsp;→ OLD</span>
+        </button>
+        <span class="control-label pub-count">{sortedPublications.length} ITEMS</span>
+      </div>
+
+      <ul class="pub-list">
+        {sortedPublications.map((pub) => <PublicationItem pub={pub} />)}
+      </ul>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>
+
+<script>
+  const pills = document.querySelectorAll<HTMLButtonElement>(".filter-pills .pill");
+  const items = [...document.querySelectorAll<HTMLLIElement>(".pub-list > li")];
+  const list = document.querySelector<HTMLUListElement>(".pub-list");
+  const count = document.querySelector<HTMLElement>(".pub-count");
+  const sortToggle = document.querySelector<HTMLButtonElement>(".sort-toggle");
+
+  pills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      pills.forEach((p) => p.classList.toggle("active", p === pill));
+      const key = pill.dataset.filter;
+      let visible = 0;
+      for (const item of items) {
+        const show = key === "all" || item.dataset.category === key;
+        item.hidden = !show;
+        if (show) visible++;
+      }
+      if (count) count.textContent = `${visible} ITEMS`;
+    });
+  });
+
+  sortToggle?.addEventListener("click", () => {
+    const asc = sortToggle.dataset.direction === "desc";
+    sortToggle.dataset.direction = asc ? "asc" : "desc";
+    const label = sortToggle.querySelector(".sort-label");
+    const tail = sortToggle.querySelector(".sort-tail");
+    if (label) label.textContent = asc ? "OLD" : "NEW";
+    if (tail) tail.textContent = ` → ${asc ? "NEW" : "OLD"}`;
+    const sorted = [...items].sort((a, b) => {
+      const diff = (a.dataset.date ?? "").localeCompare(b.dataset.date ?? "");
+      return asc ? diff : -diff;
+    });
+    sorted.forEach((item) => list?.appendChild(item));
+  });
+</script>
+
+<style>
+  .control-label {
+    font-size: 16px;
+    letter-spacing: 0.13em;
+    color: #707070;
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .filter-row .control-label {
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .sort-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 17px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-text);
+  }
+
+  .sort-toggle {
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: var(--font-sans);
+    cursor: pointer;
+  }
+
+  .sort-toggle .control-label,
+  .pub-count {
+    font-size: 14px;
+  }
+
+  .sort-label {
+    font-size: 14px;
+    letter-spacing: 0.13em;
+    color: var(--color-text);
+  }
+
+  .pub-list > :global(li[hidden]) {
+    display: none;
+  }
+</style>

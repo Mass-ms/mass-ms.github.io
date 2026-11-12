@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import { url } from "../lib";
+---
+
+<BaseLayout title="404">
+  <div class="page">
+    <Header />
+    <main class="narrow">
+      <p class="code">404</p>
+      <p>ページが見つかりませんでした。</p>
+      <p class="back"><a class="pill" href={url()}>← HOME</a></p>
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .code {
+    font-family: var(--font-pixel);
+    font-size: 120px;
+  }
+  .back { margin-top: 24px; }
+</style>

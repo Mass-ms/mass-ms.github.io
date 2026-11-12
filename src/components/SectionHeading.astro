@@ -1,0 +1,56 @@
+---
+import { url } from "../lib";
+interface Props {
+  label: string;
+  title: string;
+  viewAllHref?: string;
+}
+
+const { label, title, viewAllHref } = Astro.props;
+---
+
+<div class="section-heading">
+  <p class="label">{label}</p>
+  <hr class="rule" />
+  <div class="title-row">
+    <h2 class="title">{title}</h2>
+    {viewAllHref && <a class="view-all" href={url(viewAllHref)}>VIEW ALL →</a>}
+  </div>
+</div>
+
+<style>
+  .label {
+    font-weight: 300;
+    font-size: 16px;
+  }
+
+  .rule {
+    margin: 4px 0 0;
+    border: none;
+    border-top: 1px solid var(--color-text);
+  }
+
+  .title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 18px;
+  }
+
+  .title {
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: 0.13em;
+  }
+
+  .view-all {
+    font-weight: 300;
+    font-size: 16px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .view-all:hover {
+    text-decoration: underline;
+  }
+</style>
