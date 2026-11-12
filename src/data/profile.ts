@@ -56,7 +56,11 @@ export const history: TimelineItem[] = [
     text: "株式会社ディー・エヌ・エー AIスペシャリスト職 インターン",
     href: "https://engineering.dena.com/blog/2025/11/intern-ai-25-takagi/",
   },
-  { period: "2024.05 —", text: "HMM/DNN歌声合成システム (Sinsy) 開発" },
+  {
+    period: "2024.05 —",
+    text: "HMM/DNN歌声合成システム (Sinsy) プロジェクト業務",
+    href: "https://www.sinsy.jp/",
+  },
   { period: "2021.04 — 2025.03", text: "名古屋工業大学 工学部 情報工学科", note: "卒業" },
 ];
 
