@@ -27,9 +27,7 @@ const blocks: { en: string; ja: string; items: TimelineItem[] }[] = [
           <p class="profile-aff-en">{profile.affiliationEn}</p>
           <div class="profile-research">
             <span class="research-label">RESEARCH /</span>
-            <ul>
-              {profile.research.map((r) => <li><span class="pill">{r}</span></li>)}
-            </ul>
+            <span class="research-fields">{profile.research.join(" / ")}</span>
           </div>
           {
             profile.links.length > 0 && (
@@ -126,9 +124,9 @@ const blocks: { en: string; ja: string; items: TimelineItem[] }[] = [
 
   .profile-research {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     flex-wrap: wrap;
-    gap: 8px 12px;
+    gap: 4px 12px;
     margin-top: 20px;
   }
 
@@ -138,10 +136,10 @@ const blocks: { en: string; ja: string; items: TimelineItem[] }[] = [
     color: #707070;
   }
 
-  .profile-research ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+  .research-fields {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.08em;
   }
 
   .profile-links {
