@@ -82,5 +82,5 @@ export const awards: TimelineItem[] = [
 
 export const contact = {
   /** スパム対策で @ を [at] 表記 */
-  email: "mass0203ms [at] gmail.com",
+  email: "m.takagi.938 [at] stn.nitech.ac.jp",
 };
