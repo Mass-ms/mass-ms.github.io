@@ -150,4 +150,30 @@ const pills = [
   .pub-list > :global(li[hidden]) {
     display: none;
   }
+
+  @media (max-width: 767px) {
+    .control-label {
+      font-size: 13px;
+    }
+
+    .filter-row {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-pills {
+      gap: 8px;
+    }
+
+    button.pill {
+      font-size: 13px;
+      padding: 2px 11px;
+    }
+
+    .sort-toggle .control-label,
+    .sort-label,
+    .pub-count {
+      font-size: 12px;
+    }
+  }
 </style>
