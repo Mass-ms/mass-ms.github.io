@@ -27,7 +27,7 @@ const blocks: { en: string; ja: string; items: TimelineItem[] }[] = [
           <p class="profile-aff-en">{profile.affiliationEn}</p>
           <div class="profile-research">
             <span class="research-label">RESEARCH /</span>
-            <span class="research-fields">{profile.research.join(" / ")}</span>
+            <span class="research-fields">{profile.research.join("・")}</span>
           </div>
           {
             profile.links.length > 0 && (
