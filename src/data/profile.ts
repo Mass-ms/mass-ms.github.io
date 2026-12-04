@@ -71,6 +71,11 @@ export const history: TimelineItem[] = [
 ];
 
 export const awards: TimelineItem[] = [
+  {
+    period: "2026.12",
+    text: "日本音響学会 第33回 学生優秀発表賞 受賞（2026年秋季研究発表会）",
+    href: "https://acoustics.jp/awards/student/",
+  },
   { period: "2025.05.27", text: "2025年度 名古屋工業大学基金 国際学会発表支援 採択" },
   { period: "2025.03.26", text: "電子情報通信学会東海支部 学業成績優秀賞 受賞" },
   { period: "2025.03.26", text: "名古屋工業会賞 受賞" },
