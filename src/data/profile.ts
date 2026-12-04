@@ -11,9 +11,8 @@ export const profile = {
     "Master's Program, Department of Computer Science, Nagoya Institute of Technology",
   /** public/ に置いたアイコン画像。差し替えるときはファイルを上書き */
   icon: "icon.png",
-  intro:
-    "音声合成・歌声合成を研究しています。現在は Flow Matching を用いた Infilling 型の歌声合成に取り組んでいます。卒業研究では、周期信号を用いて基本周波数を制御できる Neural Audio Codec を研究しました。",
-  research: ["歌声合成", "音声合成", "Flow Matching", "Neural Audio Codec"],
+  /** 研究分野（プロフィール欄にタグで表示） */
+  research: ["音声合成", "歌声合成"],
   societies: [
     { name: "日本音響学会 (ASJ)", href: "https://acoustics.jp/" },
     {

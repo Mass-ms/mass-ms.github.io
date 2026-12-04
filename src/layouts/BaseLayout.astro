@@ -9,7 +9,7 @@ interface Props {
 }
 
 const SITE_NAME = `${profile.nameEn} | ${profile.nameJa}`;
-const { title, description = `${profile.nameJa} (${profile.nameEn}) の個人ページ。${profile.intro}` } = Astro.props;
+const { title, description = `${profile.nameJa} (${profile.nameEn}) の個人ページ。研究分野: ${profile.research.join("・")}` } = Astro.props;
 const pageTitle = title ? `${title} | ${profile.nameEn}` : SITE_NAME;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(url(profile.icon), Astro.site);
