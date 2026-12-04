@@ -72,7 +72,7 @@ export const history: TimelineItem[] = [
 
 export const awards: TimelineItem[] = [
   {
-    period: "2026.11.30",
+    period: "2026.11.27",
     text: "日本音響学会 第33回 学生優秀発表賞 受賞（2026年秋季研究発表会）",
     href: "https://acoustics.jp/awards/student/",
   },
