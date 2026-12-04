@@ -23,8 +23,7 @@ npm run build    # dist/ に出力
 
 1. このフォルダを GitHub リポジトリに push（`main` ブランチ）
 2. リポジトリの Settings → Pages → Source を **GitHub Actions** に
-3. `.github/workflows/deploy.yml` の `push:` トリガーのコメントを外す（現在は誤公開防止のため手動実行のみ）
-4. 以降 `main` に push するたびに自動ビルド・公開
+3. `main` に push するたびに `.github/workflows/deploy.yml` が自動ビルド・公開（2026-12-04 公開済み）
 
 - リポジトリ名が `<ユーザー名>.github.io` なら `https://<ユーザー名>.github.io/` で公開
 - それ以外の名前なら `https://<ユーザー名>.github.io/<リポジトリ名>/`（パスは自動で調整されます）
